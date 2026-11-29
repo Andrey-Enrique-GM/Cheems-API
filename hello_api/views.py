@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST, require_GET, require_http
 from .entities.comic import Comic
 from .entities.result import ResultDto
 from django.db import DatabaseError
+from django.shortcuts import render
 
 
 
@@ -114,3 +115,6 @@ def comic_by_id(request, id):
     # DELETE: eliminar
     comic.delete()
     return JsonResponse({"message": f"Comic {id} eliminado correctamente"})
+
+def manga_page(request):
+    return render(request,"hello_api/mangas.html" )

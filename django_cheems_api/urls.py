@@ -25,5 +25,6 @@ urlpatterns = [
     path('', views.index),
     path('comic', views.save_comic),
     path("comics", views.get_all_comics),
-    path("comic/<int:id>", views.comic_by_id)
+    path("comic/<int:id>", views.comic_by_id),
+    path("web/mangas", views.manga_page)
 ]
