@@ -24,7 +24,6 @@ def index(request):
     })
 
 
-
 @csrf_exempt
 @require_POST
 def save_comic(request):
