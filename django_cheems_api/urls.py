@@ -29,4 +29,5 @@ urlpatterns = [
     path("novel", views.save_novel),
     path("novels", views.get_all_novels),
     path("novel/<int:id>", views.novel_by_id),
+    path("web/mangas", views.manga_page)
 ]

@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+    <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Nexora | Mangas</title>
+            <link rel="stylesheet" href="{% static 'hello_api/css/mangas.css' %}">
+        </head>
+        <body>
+            <header class="topbar">
+                <div class="topbar__inner">
+                    <h1 class="brand">Nexora <span>Mangas</span></h1>
+                    <button id="btn-new" class="btn btn--primary" type="button">+ Nuevo manga</button>
+                </div>
+            </header>
+
+            <section class="hero">
+                <img class="hero__welcome" src="{% static 'hello_api/images/lacey_welcome.gif' %}" alt="Bienvenido a Nexora Mangas">
+                <img class="hero__banner" src="{% static 'hello_api/images/lacey_banner_2.jpg' %}" alt="Banner de mangas">
+            </section>
+
+
+            <main class="container">
+                <section class="toolbar">
+                    <input id="search" class="input" type="search" placeholder="Buscar por título o editorial..." autocomplete="off">
+                    <span id="counter" class="counter"></span>
+                </section>
+
+                <section id="grid" class="grid" aria-live="polite"></section>
+                <p id="empty" class="empty" hidden>No hay mangas todavía. ¡Agrega el primero!</p>
+            </main>
+
+            <!-- Modal crear / editar -->
+            <div id="modal" class="modal" hidden>
+                <div class="modal__backdrop" data-close></div>
+                <form id="manga-form" class="modal__card" novalidate>
+                    <h2 id="modal-title">Nuevo manga</h2>
+                    <input type="hidden" id="manga-id">
+
+                    <label class="field">
+                        <span>Título <small id="count-title">0/70</small></span>
+                        <input id="title" name="title" class="input" type="text" maxlength="70" autocomplete="off">
+                        <em class="error" data-error-for="title"></em>
+                    </label>
+
+                    <label class="field">
+                        <span>Descripción <small id="count-description">0/100</small></span>
+                        <textarea id="description" name="description" class="input" rows="3" maxlength="100"></textarea>
+                        <em class="error" data-error-for="description"></em>
+                    </label>
+
+                    <label class="field">
+                        <span>Editorial <small id="count-editorial">0/60</small></span>
+                        <input id="editorial" name="editorial" class="input" type="text" maxlength="60" autocomplete="off">
+                        <em class="error" data-error-for="editorial"></em>
+                    </label>
+
+                    <div class="modal__actions">
+                        <button type="button" class="btn" data-close>Cancelar</button>
+                        <button type="submit" id="btn-save" class="btn btn--primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Modal confirmar eliminación -->
+            <div id="confirm" class="modal" hidden>
+                <div class="modal__backdrop" data-close></div>
+                <div class="modal__card modal__card--small">
+                    <h2>Eliminar manga</h2>
+                    <p id="confirm-text"></p>
+                    <div class="modal__actions">
+                        <button type="button" class="btn" data-close>Cancelar</button>
+                        <button type="button" id="btn-delete" class="btn btn--danger">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="toast" class="toast" role="status" hidden></div>
+
+            <script src="{% static 'hello_api/js/mangas.js' %}"></script>
+        </body>
+    </html>
