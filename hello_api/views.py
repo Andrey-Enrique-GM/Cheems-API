@@ -155,6 +155,9 @@ def manga_page(request):
 def comic_page(request):
     return render(request, "hello_api/comics.html")
 
+def novel_page(request):
+    return render(request, "hello_api/novels.html") 
+
 @csrf_exempt
 @require_POST
 def save_manga(request):
