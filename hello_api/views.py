@@ -152,6 +152,9 @@ def manga_page(request):
     # Vista HTML: la página consume la API con JavaScript (fetch)
     return render(request, "hello_api/mangas.html")
 
+def comic_page(request):
+    return render(request, "hello_api/comics.html")
+
 @csrf_exempt
 @require_POST
 def save_manga(request):
