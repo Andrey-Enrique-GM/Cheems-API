@@ -22,11 +22,10 @@ from hello_api import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.index),
     path('comic', views.save_comic),
     path("comics", views.get_all_comics),
     path("comic/<int:id>", views.comic_by_id),
-    path("web/comics", views.comic_page),
+    path("", views.comic_page),
     path("web/mangas", views.manga_page),
     path("manga", views.save_manga),
     path("mangas", views.get_all_mangas),

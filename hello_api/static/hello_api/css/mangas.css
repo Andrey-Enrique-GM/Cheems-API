@@ -170,3 +170,23 @@ textarea.input { resize: vertical; }
     .counter { text-align: right; }
     .brand { font-size: 1.3rem; }
 }
+
+/* ---------- Navegación entre vistas ---------- */
+.nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.nav__link {
+    padding: 8px 14px;
+    border: 3px outset var(--accent);
+    background: #FFFFFF;
+    color: var(--accent);
+    font: inherit;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform .15s, filter .2s;
+}
+.nav__link:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.nav__link--active { background: var(--primary); color: #FFFFFF; }
+
+@media (max-width: 760px) {
+    .topbar__inner { flex-wrap: wrap; }
+    .nav { order: 3; width: 100%; }
+}
